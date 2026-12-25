@@ -46,6 +46,6 @@ A service is considered:
 - DOWN when the request fails, times out, or throws an exception
 
 The overall system health is determined based on the combined status of all monitored services:
-- healthy → all services are available
-- degraded → one or more services are unavailable
-- down → all services are unavailabl`e
+- healthy -> all services are available
+- degraded -> one or more services are unavailable
+- down -> all services are unavailable
