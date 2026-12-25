@@ -1,6 +1,6 @@
 # Health Check Service
 
-This monitors 3 services and exposes health metrics via API
+This monitors 3 services and exposes health metrics at `/health`.
 
 The service currently monitors:
 - Google
@@ -12,7 +12,7 @@ Each health check returns:
 - HTTP status code
 - response time
 - timestamp
-- error messages when a service fails
+- displays error and logs error messages when a service fails
 
 # Sample Response
 
@@ -24,12 +24,16 @@ Each health check returns:
       "service": "Google",
       "status": "up",
       "http_status": 200,
-        "response_time": 1315.01
+      "response_time": 1315.01,
+      "checked_at": "2026-12-24T12:44:24.150699Z",
     },
     {
       "service": "Fake",
       "status": "down",
-      "error": "Connection timeout"
+      "http_status": "null"
+      "response_time": "null"
+      "error": "cURL error 6: Could not resolve host: fakeurl.12345 (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for https://fakeurl.12345"
+      "checked_at": "2026-12-24T12:44:24.217158Z"
     }
   ]
 }
@@ -44,4 +48,4 @@ A service is considered:
 The overall system health is determined based on the combined status of all monitored services:
 - healthy → all services are available
 - degraded → one or more services are unavailable
-- down → all services are unavailable
+- down → all services are unavailabl`e

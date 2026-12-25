@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class HealthCheckController extends Controller
 {
@@ -82,6 +83,7 @@ class HealthCheckController extends Controller
                 ];
             }
         } catch (\Exception $e) {
+            Log::warning($service['service'] . " check failed: " . $e->getMessage());
             return [
                 "service" => $service["service"],
                 "status" => "down",
