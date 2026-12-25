@@ -49,3 +49,7 @@ The overall system health is determined based on the combined status of all moni
 - healthy -> all services are available
 - degraded -> one or more services are unavailable
 - down -> all services are unavailable
+
+A service is marked down if it returns an unsuccessful response, doesn’t respond within 5 seconds or can’t be reached. The other services are still checked but the overall status becomes ‘degraded’.
+
+To detect down services in production, an uptime monitor should call the /health endpoint every  30 to 60 seconds.Set an alert for consecutive failures of the same services within a specific period of time for investigations to be launched into the root issue. 
